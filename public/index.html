@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yule Log — the agent that proves its work</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; }
+  h1 { font-size: 1.6em; }
+  button { padding: .5em 1em; cursor: pointer; }
+  pre { background: #f4f4f4; padding: 1em; overflow: auto; }
+  /* Ugly Sweater Mode: deliberately, gloriously tacky. Toggled, never default. */
+  body.sweater { font-family: "Comic Sans MS", cursive; background: repeating-linear-gradient(45deg, #c0392b 0 20px, #27ae60 20px 40px); color: #fff700; }
+  body.sweater pre { background: #2c3e50; color: #2ecc71; }
+  body.sweater button { background: #ff00ff; color: #ffff00; border: 3px dashed #00ffff; }
+</style>
+</head>
+<body>
+<h1>🎄 Yule Log</h1>
+<p>A personal agent on a Fly.io Sprite. Every step it takes is logged with a hash,
+chained to the previous step — press Verify and anyone can check the whole chain.</p>
+<p>
+  <button id="verify">Verify receipt chain</button>
+  <button id="sweater">🧶 Ugly Sweater Mode</button>
+</p>
+<pre id="out">Press Verify to check the chain…</pre>
+<script>
+  document.getElementById('verify').onclick = async () => {
+    const r = await fetch('/api/verify').then(x => x.json());
+    document.getElementById('out').textContent = JSON.stringify(r, null, 2);
+  };
+  document.getElementById('sweater').onclick = () => {
+    document.body.classList.toggle('sweater');
+  };
+</script>
+</body>
+</html>

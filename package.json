@@ -1,0 +1,15 @@
+{
+  "dependencies": {},
+  "description": "Yule Log \u2014 a personal agent on a Fly.io Sprite that proves its own work with hash-chained receipts. Hack-mas 2026 entry (live on Sprite, health ok, 39/39 tests; first real published receipt pending).",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "name": "yule-log",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
